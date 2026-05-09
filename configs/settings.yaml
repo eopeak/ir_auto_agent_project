@@ -1,0 +1,36 @@
+project:
+  name: "IR Camera Auto Adaptation Agent"
+  output_dir: "outputs"
+  driver_root: "drivers"
+
+test_plan:
+  temperatures_c: [30, 35, 40, 45, 50, 55]
+  distances_m: [0.5, 1.0, 1.5, 2.0]
+  repeats_per_condition: 3
+  base_frames_per_sample: 24
+  max_retry_per_condition: 4
+
+camera_defaults:
+  emissivity: 0.98
+  focal_length_mm: 6.0
+  ambient_temperature_c: 24.0
+
+quality:
+  max_frame_std_c: 0.25
+  max_drift_c: 0.18
+  min_valid_samples_per_condition: 2
+  convergence_delta_c: 0.08
+
+review:
+  max_abs_error_c: 0.35
+  rmse_error_c: 0.20
+
+model:
+  type: "hybrid_transformer_placeholder"
+  random_state: 42
+  test_size: 0.25
+
+code_update:
+  use_claude_code: false
+  cpp_registry: "drivers/cpp_driver/camera_calibration_registry.cpp"
+  python_registry: "drivers/python_driver/camera_calibration_registry.py"

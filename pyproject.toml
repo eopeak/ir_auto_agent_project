@@ -1,0 +1,9 @@
+[project]
+name = "ir-auto-agent"
+version = "0.1.0"
+description = "Multi-agent automation pipeline for infrared camera thermal calibration."
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
